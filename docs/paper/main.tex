@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+
+\definecolor{driftlime}{HTML}{9BBF00}
+\definecolor{driftink}{HTML}{0B0B0D}
+\definecolor{driftpink}{HTML}{E0245E}
+
+\title{\textbf{Drift: Edit-Free Screen Recording through\\Offline, Interaction-Aware Camera Planning}}
+
+\author{
+  \textbf{Prof.\ Vimmi Malhotra}\thanks{Faculty mentor.}\\
+  Department of Computer Science and Engineering\\
+  Dronacharya College of Engineering\\
+  \texttt{vimmi.malhotra@ggnindia.dronacharya.info}
+  \and
+  \textbf{Divik Arora}\\
+  Department of Computer Science and Engineering\\
+  Dronacharya College of Engineering\\
+  \texttt{divikarora465@gmail.com}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Screen recordings used for product demos and tutorials are usually edited by hand: an editor places zooms where the work happens, pans between regions and cleans up the pointer. Tools that automate this typically zoom on every click and keep the cursor centred, which produces a busy, constantly moving camera. We present \emph{Drift}, an open-source desktop screen recorder that records input telemetry alongside the video and, because the whole recording is known before playback, \emph{plans} the camera offline like an edit rather than driving it like a chase camera. Drift (i)~turns clicks, shortcuts, typing bursts and cursor dwells into a small number of \emph{shots} using session grouping, a shot-economy pass and a zoom-time budget; (ii)~plans camera moves along van Wijk and Nuij's perceptually smooth zoom-and-pan path with minimum-jerk timing at a single constant tempo, choosing each move by a cost that trades cursor visibility against perceived speed; (iii)~holds each framing still and reframes only when the cursor is predicted to leave a safe zone; and (iv)~renders a lag-free, zero-phase smoothed pointer that lands exactly on recorded clicks. Drift also aligns video, audio and telemetry to the first captured frame, fills silence gaps in loopback audio, follows the text caret through the accessibility layer during typing, and detects touchpad scrolling from the pixels. On 45 real recordings, the planned camera is calmer than a click-driven follow-cam baseline in every recording where it zooms: its 95th-percentile perceived speed is a median 2.9$\times$ lower (at least 1.7$\times$), its median path length per minute is 5$\times$ shorter, and it keeps the cursor inside the zoomed view 96.6\% of the zoomed time. Pointer smoothing removes a median 88\% of jerk with no measurable lag and click error at most 1\,px. An hour of telemetry is planned in under one second.
+\end{abstract}
+
+\section{Introduction}
+
+Screencasts are among the most common ways software is explained: launch videos, tutorials, bug reports and onboarding clips. A raw recording of a 1080p or 4K desktop, however, is hard to watch: the region where something happens is a small part of the frame, the pointer jitters, and on a phone the interface is unreadable. Editors therefore add zooms by hand, pan between regions, and smooth or enlarge the pointer. This post-production costs more time than the recording itself.
+
+Automatic ``auto-zoom'' is the obvious remedy, and it is the defining feature of recent commercial recorders. The common recipe is reactive: zoom in when the user clicks and let the viewport follow the cursor. Because it reacts to each event in isolation, the camera hops between nearby clicks, chases the pointer across the screen, and zooms in on navigation clicks that carry no content. The result moves constantly and can feel tiring to watch.
+
+Drift starts from a different observation: \emph{a recording is finished before anyone watches it}. The full sequence of clicks, keystrokes, cursor motion, caret positions and scrolls is known in advance, so the camera can be planned the way an editor plans cuts. It can arrive at a region just before the action happens, hold still while the viewer reads, decide that a burst of quick clicks across the screen is better seen wide, and choose among alternative moves by how calm they will feel. This is the classical setting of \emph{virtual cinematography}~\cite{he1996virtual,christie2008camera} and of offline camera-path optimisation for video~\cite{grundmann2011autodirected,gleicher2008recinematography}, applied to the particular structure of desktop work.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A capture pipeline that records screen video, system audio, microphone and fine-grained interaction telemetry (pointer, clicks, keys, text caret, cursor shape, visually detected scrolling) on a shared clock anchored to the first captured frame (Section~\ref{sec:capture}).
+  \item An interaction-aware \emph{shot planner} that converts raw events into a small set of zoom shots through intent signals, work sessions, shot economy and a zoom-time budget, with three user-facing modes (Section~\ref{sec:shots}).
+  \item An offline \emph{camera planner} that times every move at one constant tempo along a perceptually smooth zoom-and-pan path, selects each move by a cost function, holds framings still and reframes only on predicted exits, and routes far region changes through a ``swoop'' instead of a zoomed pan (Section~\ref{sec:camera}).
+  \item A zero-phase pointer renderer that removes hand tremor without lag and pins clicks to their exact recorded position (Section~\ref{sec:cursor}).
+  \item An evaluation on 45 real recordings against a click-driven follow-cam baseline, plus a scalability study (Section~\ref{sec:eval}). Drift is open source~\cite{drift2026repo}.
+\end{itemize}
+
+\section{Related Work}
+
+\paragraph{Virtual cinematography.} Automatic camera control has a long history in graphics. The Virtual Cinematographer~\cite{he1996virtual} encoded film idioms as state machines; Christie et~al.~\cite{christie2008camera} survey constraint- and optimisation-based camera planning. Drift borrows the idea of shots and idioms (establish, hold, reframe, return to a wide view) but derives shots from user interaction rather than from scene semantics.
+
+\paragraph{Offline camera paths for video.} Grundmann et~al.~\cite{grundmann2011autodirected} showed that stabilised video looks professional when the virtual camera path is composed of static, constant-velocity and constant-acceleration segments found by L1 optimisation; Gleicher and Liu~\cite{gleicher2008recinematography} likewise re-cinematograph casual video into deliberate holds and moves. Drift shares the preference for still holds joined by smooth, deliberate moves, but its input is not shaky footage; it is a record of what the user did.
+
+\paragraph{Smooth zooming and minimum jerk.} Van Wijk and Nuij~\cite{vanwijk2003smooth} derived the zoom-and-pan path between two views that is optimal for a perceptual metric combining pan and zoom; we use it for every camera move and also as our measure of perceived speed. Flash and Hogan's minimum-jerk profile~\cite{flash1985coordination}, which models smooth human arm movement, provides the timing along each path. Zero-phase (forward--backward) filtering~\cite{gustafsson1996forward} lets us smooth signals offline without delay.
+
+\paragraph{Screencast tools.} Research systems have linked screencasts to application state~\cite{pongnumkul2011pause}, captured workflow histories~\cite{grossman2010chronicle} and generated mixed-media tutorials~\cite{chi2012mixt}. General recorders such as OBS~\cite{obs2024} capture the screen faithfully but leave editing to the user. Drift targets the step between: a recording that looks edited without editing.
+
+\section{System Overview}
+\label{sec:overview}
+
+Drift is a Tauri~\cite{tauri2024} desktop application: a Rust core performs capture and telemetry, and a web front end hosts the studio (editor) and the renderer. Figure~\ref{fig:pipeline} shows the data flow. Recording writes an H.264 screen video, WAV audio tracks and JSON telemetry into a session folder. The studio then plans shots and the camera, renders the composited frame (background, rounded and shadowed window, camera transform, synthetic pointer, webcam bubble, annotations, privacy blur) to a canvas, and exports MP4. Preview and export sample the same precomputed 120\,Hz camera track, so they are frame-identical and seeking is constant time.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw=driftink, thick, rounded corners=2pt, fill=white, align=center, font=\small, minimum height=9mm, minimum width=30mm, inner sep=4pt},
+  hl/.style={box, fill=driftlime!25},
+  arr/.style={-{Stealth[length=2mm]}, thick, driftink}
+]
+\node[box] (cap) {Screen capture\\(WGC, H.264)};
+\node[box, below=of cap] (aud) {System + mic audio\\(silence-filled)};
+\node[box, below=of aud] (tel) {Telemetry: pointer,\\clicks, keys, caret,\\cursor shape, scroll};
+\node[box, right=12mm of aud] (sync) {Clock alignment\\to first frame};
+\node[hl, right=of sync, yshift=10mm] (shots) {Shot planner\\(Sec.~\ref{sec:shots})};
+\node[hl, below=of shots] (camera) {Camera planner\\(Sec.~\ref{sec:camera})};
+\node[hl, below=of camera] (cursor) {Pointer renderer\\(Sec.~\ref{sec:cursor})};
+\node[box, right=of camera] (render) {Compositor\\preview = export};
+\draw[arr] (cap) -- (sync);
+\draw[arr] (aud) -- (sync);
+\draw[arr] (tel) -- (sync);
+\draw[arr] (sync) -- (shots);
+\draw[arr] (sync) -- (cursor);
+\draw[arr] (shots) -- (camera);
+\draw[arr] (camera) -- (render);
+\draw[arr] (cursor) -| (render);
+\end{tikzpicture}
+\caption{Drift's pipeline. Capture runs live; everything highlighted runs offline on the finished recording.}
+\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Coordinates.} All planning happens in normalised source coordinates $[0,1]^2$. A framing is a viewport centre $\mathbf{c}=(c_x,c_y)$ and a scale $s\ge 1$; the visible window has width $w=1/s$. Zooming ``into'' a focus point $f$ places the viewport centre at
+\begin{equation}
+  c = f - \frac{f - \tfrac12}{s},
+  \label{eq:viewport}
+\end{equation}
+which keeps $f$ fixed on screen and never shows anything outside the recording. The inverse, $f = (cs - \tfrac12)/(s-1)$, recovers the focus from a centre.
+
+\section{Capture and Synchronisation}
+\label{sec:capture}
+
+\paragraph{Video.} On Windows, Drift records monitors and single windows through the Windows Graphics Capture API~\cite{ms2024wgc} with the hardware cursor excluded, so the pointer can be re-rendered later. Frames are encoded to H.264 by the capture library's encoder; Drift patches it to avoid dropping frames under load.
+
+\paragraph{Telemetry.} A low-level input hook records pointer motion (throttled to at most 240\,Hz), clicks, scroll-wheel ticks, keyboard shortcuts, and \emph{anonymous} typing activity: for plain typing only the time is stored, never the key. Two further samplers run at about 60\,Hz:
+\begin{itemize}
+  \item \emph{Text caret.} The caret rectangle is read the way screen magnifiers read it: first the Win32 system caret of the focused thread, and otherwise the accessibility caret object (\texttt{OBJID\_CARET})~\cite{ms2024msaa}, which covers Chromium-, Electron- and VS~Code-based applications.
+  \item \emph{Cursor shape.} The current system cursor handle is compared with the standard ones (arrow, I-beam, hand, resize, wait, \dots) so the synthetic pointer can change shape as the real one did.
+\end{itemize}
+
+\paragraph{Visual scroll detection.} Precision touchpads scroll through a path that never reaches a low-level mouse hook, so wheel events miss most laptop scrolling. Every 50\,ms, the capture callback reduces a vertical strip through the middle of the frame (columns 35--65\%) to a luminance profile, one value per second row. For consecutive profiles $p, q$ it finds the shift
+\begin{equation}
+  \delta^\ast = \arg\min_{0<|\delta| \le n/3} \frac{1}{|I_\delta|}\sum_{i\in I_\delta}|p_{i+\delta} - q_i|,
+\end{equation}
+and reports a scroll of $2\delta^\ast$ pixels only if the strip has texture (variance $\ge 9$), something changed, $|\delta^\ast|\ge 2$, and the shifted error is below half the unshifted error and below 8 grey levels. Detected scrolls are merged into the telemetry at the pointer's position.
+
+\paragraph{One clock.} Capture back-ends need time to start. In our data the first video frame arrived a median 978\,ms after telemetry began (range 87--1774\,ms, $n=45$; Figure~\ref{fig:offsets}). Drift timestamps the first encoded frame and shifts all telemetry so that $t=0$ is that frame; pointer coordinates are translated into the recorded monitor's (or window's, tracked over time) local pixels. Audio callbacks timestamp their first sample by subtracting the buffered duration from ``now''; after stopping, each WAV is trimmed or padded so that sample~0 coincides with the first frame. WASAPI loopback delivers nothing while the system is silent, which would let system audio drift ahead of the picture; Drift therefore compares samples written against wall-clock time on every callback and writes the missing span as zeros whenever the gap exceeds 30\,ms.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\linewidth, height=4.2cm, xlabel={Recording (sorted)}, ylabel={Offset (ms)}, ymin=0, xmin=-1, xmax=45, grid=major, grid style={gray!20}, tick label style={font=\small}, label style={font=\small}]
+\addplot[only marks, mark=*, mark size=1.4pt, color=driftink] table[x=i, y=offset] {data/offsets.dat};
+\addplot[dashed, driftpink, thick] coordinates {(-1,978) (45,978)};
+\node[font=\scriptsize, driftpink, anchor=south east] at (axis cs:44,990) {median 978 ms};
+\end{axis}
+\end{tikzpicture}
+\caption{Delay between the start of telemetry and the first captured video frame in 45 recordings. Without re-basing, the pointer and every zoom would run up to 1.8\,s early.}
+\label{fig:offsets}
+\end{figure}
+
+\section{Interaction-Aware Shot Planning}
+\label{sec:shots}
+
+The shot planner decides \emph{when} to zoom, \emph{how deep}, and \emph{where}. Its output is a list of focus segments (start, end, first and last action time, focus point, zoom scale).
+
+\paragraph{Intent signals.} Each signal has a time, a position, a weight and a \emph{strong} flag. Clicks are strong (weight 1, right clicks 0.8). Keyboard shortcuts are strong; bare navigation keys (arrows, Enter, Tab, \dots) are weak and only extend sessions. Typed keys are strong only inside a typing burst (another typed key within 1.5\,s). A \emph{dwell}, where the cursor settles within a radius of 0.012 for 0.7--4\,s after travelling at least 0.08, is a weak signal. While the user types with the mouse parked elsewhere, the focus stream substitutes the text caret for the pointer. Signals are discarded if they fall in window chrome (left/right 2.5\%, top 3\%, bottom 4.5\% of the screen, which hold scrollbars, title bars, tabs and the taskbar), during a scroll (0.35\,s before to 0.6\,s after), within 0.35\,s of the start, or near the end.
+
+\paragraph{Sessions.} Signals are grouped greedily in time: a signal joins the current session if it arrives within 2.6\,s of the previous one and the session's bounding box stays within 0.45 of the screen; a scroll in between always starts a new session. Sessions without a strong signal are dropped.
+
+\paragraph{Framing a session.} The activity box is the bounding box of the session's signals together with the 10--90\% quantiles of the cursor positions during it, so a stray flick does not widen the shot. The focus blends the signal-weighted centroid with the box centre. With fit margin $m=0.14$, the fitting zoom is $z_{\text{fit}} = 1/(\text{span}+2m)$, and the depth is
+\begin{equation}
+  s = \mathrm{clip}\!\left(z_{\text{fit}},\; 1.25,\; S\cdot\beta^{[\,n\ge 3\,]}\right),
+\end{equation}
+where $S$ is the user's preset (default 1.35), $\beta=1.12$ rewards sustained detail work ($n\ge 3$ actions) and $1.25$ is the shallowest zoom worth making. The segment starts 0.55\,s before the first action and holds 1.2\,s after the last, ending early if a scroll begins.
+
+\paragraph{Shot economy.} Hopping after every quick action is exhausting to watch, so shots are pruned in three passes.
+\begin{enumerate}
+  \item \emph{Merge}: consecutive shots less than 1.4\,s apart merge into one wider shot if the union still fits at zoom $\ge 1.3$.
+  \item \emph{Runs}: three or more shots chained by gaps below 1.4\,s become one shot if they fit at $\ge 1.3$, and otherwise none (they stay on the full frame).
+  \item \emph{Watchability}: a shot followed by another one within 1.0\,s is skipped.
+\end{enumerate}
+A shot survives only if it represents focused work (typing, or at least $k$ strong actions) and the cursor stays inside its zoomed view at least 70\% of the time between its first and last action (``roaming'' work reads better wide).
+
+\paragraph{Budget and modes.} Finally, if the shots would cover more than a share $B$ of the recording, the ones with the most actions are kept until the budget is used. Users choose among \emph{Off}, \emph{Minimal} ($k{=}2$, $B{=}0.4$: focused work only, mostly full frame) and \emph{Every action} ($k{=}1$, $B{=}1$). Shots placed by hand are always kept; switching modes re-plans only automatic shots.
+
+\section{Camera Planning}
+\label{sec:camera}
+
+Given the shots, the camera planner produces a continuous path of framings. It never reacts to the cursor frame by frame; it searches over candidate moves knowing the future.
+
+\subsection{Moves}
+
+Every move between framings $A$ and $B$ follows the van Wijk--Nuij path~\cite{vanwijk2003smooth} in $(\mathbf{c}, w)$ space with zoom/pan trade-off $\rho$ (default 1.25). Along this path the perceived speed is constant, so a far pan eases out a little, travels, and settles back in instead of whipping content across a zoomed frame. Progress along the path is timed with minimum jerk~\cite{flash1985coordination},
+\begin{equation}
+  u(\tau) = 10\tau^3 - 15\tau^4 + 6\tau^5, \qquad \tau\in[0,1],
+\end{equation}
+which starts and ends with zero velocity and acceleration.
+
+\paragraph{One tempo.} Drift gives \emph{every} move the same duration $T=1.35\,\text{s}$ (1.5\,s for returns to the full frame, scaled by a user pace setting and by playback speed). Making big moves faster and small moves slower, the usual choice, produces a camera whose rhythm depends on how hurried the user was. A single tempo reads as calm and intentional; large changes are handled by \emph{routing} (Section~\ref{sec:swoop}), not by speed.
+
+\paragraph{Choosing a move.} For each requested move the planner evaluates candidate start times (leads of $+0.4$ to $-1.0$\,s, so a zoom-in can wait for the cursor to arrive) and, between two zoomed framings, alternative $\rho\in\{1.25, 1.8, 2.6\}$ (pulling back further mid-move). For each candidate it samples 25 points along the eased path and measures the fraction of time $o$ the cursor would be outside the view and the peak perceived speed
+\begin{equation}
+  v = \frac{1}{\Delta t}\sqrt{\left(\frac{\lVert\Delta\mathbf{c}\rVert}{\bar w}\right)^2 + \left(\Delta\ln w\right)^2},
+  \label{eq:speed}
+\end{equation}
+in viewport widths per second. It keeps the candidate minimising
+\begin{equation}
+  J = 30\,o + 6\max(0, v_{\max} - 0.9) + 0.4\,e + 0.8\,\ell + 0.15(\rho - 1.25),
+\end{equation}
+where $e$ and $\ell$ are how much earlier or later than requested the move starts. Candidates whose path would widen past the full frame are rejected, because the frame constraint would clip them into a visible kink.
+
+\paragraph{Arrival.} A move into a shot is scheduled to be about 80\% complete when the cursor settles in the shot's safe area, which is up to 1.5\,s before the first action, since the pointer usually arrives before the click. If the shot follows the cursor, its framing is adjusted to cover the shot's whole span of work when that fits, so a row of actions is held in one framing instead of being panned along while zoomed. Automatic shots open on the full frame for at least 0.5\,s (an establishing shot), and the final zoom-out is placed so the video ends on the full frame.
+
+\subsection{Holds and Reframes}
+
+While a framing is held, the camera does not move. Every frame of the hold, the planner checks whether the cursor is about to leave a \emph{safe zone} covering 68\% of the half-window. A reframe is triggered only if
+\begin{itemize}
+  \item the cursor will be outside the safe zone 0.35\,s ahead, and at least 40\% of the next 0.5\,s is outside (a real excursion, not a flick) or a click lands outside; or
+  \item it is \emph{urgent}: at least 60\% of the positions 0.5--0.9\,s ahead are outside 92\% of the half-window.
+\end{itemize}
+The new framing covers the cursor's next 1.6\,s of work, shifting just enough to fit it (leaning 30\% towards its centre) and widening down to at most $1.18$ if it does not fit. Reframes smaller than 0.04 of the view are ignored, and after a reframe the camera holds at least 0.8\,s. If the cursor is heading more than 1.5 half-windows away, or towards a screen-edge scrollbar, the camera leaves the shot instead of dragging a zoomed view after it. If the cursor spends more than 90\% of the next 0.8\,s on another monitor, the shot is left too.
+
+\subsection{Region Changes: the Swoop}
+\label{sec:swoop}
+
+When the next shot is in a different region (viewports overlap by less than 25\%, or the focus moves more than 60\% of the frame), or after 14\,s continuously zoomed in, a direct zoomed pan would look like the camera chasing the cursor. Instead, if there is time, the camera makes one ``swoop'': a single move along the smooth path whose $\rho$ is found by bisection so that the path pulls back to 80\% of the full frame at its widest. The viewer sees where the camera is going, and the motion remains smooth by construction. The swoop lasts 2.2\,s and may land up to half its duration after the next action; otherwise the camera returns fully to the overview, rests there for at least 0.9\,s, and enters the next shot.
+
+\subsection{Rendering the Track}
+
+The plan is sampled at 120\,Hz into arrays of $(c_x, c_y, \ln s)$, clamped so the window stays inside the recording, and then smoothed with a forward--backward one-pole filter ($\tau = 60$\,ms, two passes), which rounds the joins between consecutive moves without introducing lag. Smoothing in $\ln s$ keeps zoom changes perceptually even. A signature of all inputs memoises the track, so editing a shot rebuilds only what changed.
+
+\begin{algorithm}[t]
+\caption{Camera planning (simplified)}
+\label{alg:camera}
+\begin{algorithmic}[1]
+\State $F \gets$ full frame; $t_{\text{free}} \gets 0$
+\For{each shot $i$ in time order}
+  \State $G \gets$ framing of shot $i$, adjusted to cover its span of work
+  \State $t_0 \gets \max(\text{settle}(i) - 0.8T,\ t_{\text{free}})$ \Comment{arrive as the cursor settles}
+  \State \Call{Emit}{$t_0$, $G$} \Comment{best candidate under cost $J$}
+  \If{next shot is near and in the same region}
+    \State hold and reframe on predicted exits; bridge directly to the next shot
+  \ElsIf{next shot is far (or zoomed $>14$\,s) and a swoop fits}
+    \State hold, then swoop through $\approx 80\%$ of the full frame into the next shot
+  \Else
+    \State hold and reframe; return to $F$ (end on $F$ if this is the last shot)
+  \EndIf
+\EndFor
+\State sample at 120\,Hz; clamp; zero-phase smooth $(c_x, c_y, \ln s)$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Pointer Rendering}
+\label{sec:cursor}
+
+The recorded pointer is replaced by a synthetic one that can be enlarged and restyled. Its path is smoothed offline:
+\begin{enumerate}
+  \item \emph{Resample} to a 240\,Hz grid. The recorder only emits samples while the mouse moves, so a gap longer than eight times the median sample interval (at least 60\,ms) means the cursor rested; the grid holds still and moves to the next sample in the final 16\,ms instead of interpolating a slow drift.
+  \item \emph{Zero-phase low-pass}: a one-pole filter run forward and backward, twice ($\tau=30$\,ms, effective $\sigma\approx 60$\,ms), which approximates a Gaussian and has no phase delay~\cite{gustafsson1996forward}. The pointer glides along arcs instead of tracing hand tremor, yet stays exactly on schedule.
+  \item \emph{Pin clicks}: within $\pm 200$\,ms of each click, the smoothed path is blended towards the recorded click position with smoothstep weights, reaching it exactly at the click instant.
+\end{enumerate}
+During typing bursts with the mouse at rest, the pointer fades out and the camera follows the caret; it fades back in when the mouse moves. A small tilt proportional to $\tanh$ of the pointer speed, capped at $12^\circ$, makes it lean into fast motion without ever spinning. Click feedback, keystroke badges and the recorded cursor shape are composited on top.
+
+\section{Evaluation}
+\label{sec:eval}
+
+\paragraph{Data.} We ran Drift's planners on the telemetry of 45 real recordings made with Drift by one author during development, totalling 7.5 minutes (median 8.2\,s, longest 31.3\,s), with 195 clicks and 212 typed keystrokes. Only the telemetry and timing metadata were used; no screen content was analysed. The evaluation script is part of the repository.
+
+\paragraph{Baseline.} We compare against a click-driven follow camera, the common auto-zoom recipe: zoom to 1.35 on every click with a 0.4\,s ease, hold for 1.5\,s after the last click, and keep the cursor centred with a 100\,ms exponential follow, clamped to the frame. This baseline is our own implementation of the general approach, not a reproduction of any particular product.
+
+\paragraph{Metrics.} We sample each camera at 30\,Hz and report the share of time zoomed; the share of zoomed time with the cursor inside the view; the share of time the camera is moving ($v>0.02$ widths/s); the 95th-percentile and maximum perceived speed (Eq.~\ref{eq:speed}); and the camera's total path length per minute. For the pointer we report the reduction in RMS second difference (jerk) on the 240\,Hz grid, the time shift that maximises velocity correlation between smoothed and raw paths (lag), the largest click-position error, and the mean deviation from the raw path, in pixels at 1920 width.
+
+\begin{table}[t]
+\centering
+\caption{Camera behaviour on 45 recordings. Medians across all recordings, except the speed rows, which are medians over the recordings in which that camera zooms at all ($n$ = 28 / 42 / 44), and cursor visibility, which is a mean over the same recordings.}
+\label{tab:camera}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Drift (Minimal) & Drift (Every action) & Follow-cam baseline \\
+\midrule
+Shots per minute (total) & 3.99 & 10.78 & --- \\
+Time zoomed & 41.5\% & 84.9\% & 70.3\% \\
+Cursor in view while zoomed (mean) & \textbf{96.6\%} & 93.7\% & 95.6\% \\
+Time the camera is moving & \textbf{15.0\%} & 38.4\% & 44.0\% \\
+Recordings with any zoom & 28 & 42 & 44 \\
+95th-pct.\ speed (widths/s) & 0.445 & \textbf{0.384} & 1.216 \\
+Max.\ speed (widths/s) & 0.555 & \textbf{0.457} & 2.244 \\
+Path length (widths/min) & \textbf{2.46} & 4.84 & 12.53 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Camera.} Table~\ref{tab:camera} summarises the results. In the default Minimal mode the camera zooms for 41.5\% of the recording (the budget is 40\% plus move time), moves only 15\% of the time, and keeps the cursor in view 96.6\% of the zoomed time. Minimal mode leaves 17 of the 45 recordings entirely unzoomed, because they contain no focused work (fewer than two actions in one place); this is by design, but it means speed comparisons must be made per recording. In each of the 28 recordings where Minimal mode zooms, its 95th-percentile speed is lower than the baseline's, by a median factor of 2.9 (minimum 1.7; Figure~\ref{fig:speed}); in Every-action mode the factor is 3.1 (minimum 1.7, all 42 recordings). Over all recordings, the baseline's median path length per minute is 5.1$\times$ that of Minimal mode and 2.6$\times$ that of Every-action mode. The constant tempo is visible in the data: even in Every-action mode, where Drift zooms more often than the baseline (84.9\% vs.\ 70.3\% of the time), its peak and 95th-percentile speeds are no higher than in Minimal mode. The trade-off is also visible: in Every-action mode the cursor is in view slightly less often than with the baseline (93.7\% vs.\ 95.6\%), because Drift holds framings still and reframes only on predicted exits rather than tracking the pointer continuously.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth, height=6cm, xlabel={Baseline 95th-pct.\ speed (widths/s)}, ylabel={Drift 95th-pct.\ speed (widths/s)}, xmin=0, ymin=0, xmax=1.8, ymax=1.8, grid=major, grid style={gray!20}, tick label style={font=\small}, label style={font=\small}]
+\addplot[only marks, mark=*, mark size=1.6pt, color=driftink] table[x=baseline, y=drift, restrict expr to domain={\thisrow{drift}}{0.001:10}] {data/p95speed.dat};
+\addplot[dashed, gray, domain=0:1.8] {x};
+\node[font=\scriptsize, gray, rotate=38] at (axis cs:1.2,1.3) {equal speed};
+\end{axis}
+\end{tikzpicture}
+\caption{Per-recording 95th-percentile perceived camera speed. Shown are the 28 recordings in which Minimal mode zooms; all lie below the diagonal, i.e.\ Drift's planned camera is calmer than the follow-cam baseline in each of them. (In the other 17 recordings Minimal mode keeps the full frame and its camera does not move.)}
+\label{fig:speed}
+\end{figure}
+
+\paragraph{Pointer.} Smoothing removed a median 88.4\% of the pointer's jerk (minimum 73.7\% across recordings) while moving it a median 6.7\,px from the raw path. The lag that maximised velocity correlation was 0\,ms in the median and within $\pm 8.3$\,ms (two grid steps) in every recording, consistent with zero-phase filtering. The largest click-position error over all 195 clicks was 1.0\,px.
+
+\paragraph{Scalability.} Table~\ref{tab:scale} reports planning time on synthetic recordings of up to an hour (seeded random work: travel to a region and 1--4 clicks there, cursor sampled at 120\,Hz) on a laptop with an AMD Ryzen~5 4600H, single-threaded in Node.js. An hour of telemetry with 55k cursor samples and 1771 clicks is planned in 0.82\,s; on the 45 real recordings, shot and camera planning took 4.3\,ms and 10.6\,ms per recorded minute.
+
+\begin{table}[t]
+\centering
+\caption{Planning time vs.\ recording length (synthetic sessions, Minimal mode).}
+\label{tab:scale}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Minutes & Cursor samples & Clicks & Shots & Shot planning (ms) & Camera planning (ms) \\
+\midrule
+1 & 902 & 34 & 3 & 16.8 & 59.3 \\
+5 & 4\,560 & 157 & 17 & 16.6 & 115.7 \\
+15 & 13\,618 & 448 & 56 & 51.2 & 177.3 \\
+30 & 27\,868 & 883 & 108 & 272.8 & 191.6 \\
+60 & 55\,234 & 1\,771 & 211 & 591.9 & 230.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations and Future Work}
+
+Our evaluation uses objective proxies for comfort (perceived speed, motion share, cursor visibility) on a small set of short recordings by one person; it is not a user study, and the baseline is a generic re-implementation rather than a specific product. A perceptual study with viewers, longer and more varied recordings, and comparisons with commercial tools are the natural next steps. The planner's thresholds were tuned by hand; learning them from editor-made cuts is an open direction. Caret tracking and visual scroll detection are Windows-specific today; macOS and Linux builds capture through ffmpeg and lack window capture, system audio and the keystroke overlay. Finally, the shot planner reasons about geometry and timing only; using the recorded pixels (for example, detecting dialogs or text being read) could make shot selection smarter.
+
+\section{Conclusion}
+
+Because a screen recording is complete before it is watched, its camera can be planned rather than driven. Drift combines interaction-aware shot selection, a perceptually smooth camera with a constant tempo with prediction-based holds, a lag-free pointer, and careful clock alignment of video, audio and telemetry. On real recordings this yields a camera roughly three times calmer than a click-driven follow camera while keeping the cursor in view, with planning cost negligible even for hour-long recordings.
+
+\section*{Acknowledgements}
+The second author thanks Prof.\ Vimmi Malhotra for mentoring this work, and the users of Drift whose feedback shaped the planner.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

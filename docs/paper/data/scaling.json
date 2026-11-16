@@ -1,0 +1,47 @@
+[
+ {
+  "minutes": 1,
+  "samples": 902,
+  "clicks": 34,
+  "shots": 3,
+  "moves": 5,
+  "planMs": 41.9,
+  "cameraMs": 168
+ },
+ {
+  "minutes": 5,
+  "samples": 4560,
+  "clicks": 157,
+  "shots": 17,
+  "moves": 29,
+  "planMs": 30.4,
+  "cameraMs": 291.2
+ },
+ {
+  "minutes": 15,
+  "samples": 13618,
+  "clicks": 448,
+  "shots": 56,
+  "moves": 96,
+  "planMs": 287.5,
+  "cameraMs": 1014.8
+ },
+ {
+  "minutes": 30,
+  "samples": 27868,
+  "clicks": 883,
+  "shots": 108,
+  "moves": 185,
+  "planMs": 1948.4,
+  "cameraMs": 1290.2
+ },
+ {
+  "minutes": 60,
+  "samples": 55234,
+  "clicks": 1771,
+  "shots": 211,
+  "moves": 362,
+  "planMs": 2067.9,
+  "cameraMs": 1101.6
+ }
+]

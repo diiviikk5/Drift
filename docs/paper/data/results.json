@@ -1,0 +1,2120 @@
+{
+ "count": 45,
+ "sessions": [
+  {
+   "duration": 5.4815241,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 912.5422,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 5.646500000000003,
+     "trackMs": 18.73429999999999,
+     "zoomedShare": 0.6727272727272727,
+     "cursorInViewWhileZoomed": 0.9099099099099099,
+     "movingShare": 0.38414634146341464,
+     "p95Speed": 0.304387829996395,
+     "maxSpeed": 0.32994082468981756,
+     "pathLengthPerMin": 3.0731950983076817
+    },
+    "every": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 1.1177999999999884,
+     "trackMs": 7.738999999999976,
+     "zoomedShare": 0.6727272727272727,
+     "cursorInViewWhileZoomed": 0.9099099099099099,
+     "movingShare": 0.38414634146341464,
+     "p95Speed": 0.304387829996395,
+     "maxSpeed": 0.32994082468981756,
+     "pathLengthPerMin": 3.0731950983076817
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.9333333333333333,
+    "cursorInViewWhileZoomed": 0.7727272727272727,
+    "movingShare": 0.6890243902439024,
+    "p95Speed": 1.5862604355794434,
+    "maxSpeed": 2.102793813588436,
+    "pathLengthPerMin": 26.593687721147038
+   },
+   "cursor": {
+    "jerkReduction": 0.8374860288863216,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.004045409015439769,
+    "meanDeviationPx": 15.094546829111055
+   }
+  },
+  {
+   "duration": 6.0216455,
+   "resolution": "1920x1080",
+   "clicks": 2,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 618.1818999999999,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 1.1125000000000114,
+     "trackMs": 6.579900000000009,
+     "zoomedShare": 0.7734806629834254,
+     "cursorInViewWhileZoomed": 0.9428571428571428,
+     "movingShare": 0.5,
+     "p95Speed": 0.5600151761815106,
+     "maxSpeed": 0.6137591821615614,
+     "pathLengthPerMin": 9.255294877905783
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.8143000000000029,
+     "trackMs": 2.962099999999964,
+     "zoomedShare": 0.7734806629834254,
+     "cursorInViewWhileZoomed": 0.9428571428571428,
+     "movingShare": 0.5,
+     "p95Speed": 0.5600151761815106,
+     "maxSpeed": 0.6137591821615614,
+     "pathLengthPerMin": 9.255294877905783
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7569060773480663,
+    "cursorInViewWhileZoomed": 0.948905109489051,
+    "movingShare": 0.6277777777777778,
+    "p95Speed": 1.6489530560834407,
+    "maxSpeed": 2.706035546302892,
+    "pathLengthPerMin": 23.677859906351554
+   },
+   "cursor": {
+    "jerkReduction": 0.8237912974491153,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0005942761318288406,
+    "meanDeviationPx": 14.363704970328989
+   }
+  },
+  {
+   "duration": 5.0386891,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 899.9036,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 1.1036000000000286,
+     "trackMs": 1.9718000000000302,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.28530000000000655,
+     "trackMs": 2.5936000000000377,
+     "zoomedShare": 0.75,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.5629139072847682,
+     "p95Speed": 0.42063679716255875,
+     "maxSpeed": 0.44971684844733734,
+     "pathLengthPerMin": 8.144595962447541
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.4473684210526316,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.3443708609271523,
+    "p95Speed": 1.4032654512682106,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 11.993288059595441
+   },
+   "cursor": {
+    "jerkReduction": 0.8791023226071593,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00015186764429791542,
+    "meanDeviationPx": 10.378046779848463
+   }
+  },
+  {
+   "duration": 5.1584348,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1012.9947,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.3442000000000007,
+     "trackMs": 0.8826000000000249,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.31810000000001537,
+     "trackMs": 2.3292999999999893,
+     "zoomedShare": 0.6645161290322581,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.5454545454545454,
+     "p95Speed": 0.3670375675791427,
+     "maxSpeed": 0.39235469226900416,
+     "pathLengthPerMin": 6.984523140087779
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.44516129032258067,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.4025974025974026,
+    "p95Speed": 0.8622589744730706,
+    "maxSpeed": 2.084137761301861,
+    "pathLengthPerMin": 7.695351934219248
+   },
+   "cursor": {
+    "jerkReduction": 0.9137964708371639,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.000012367214701852002,
+    "meanDeviationPx": 5.835355347293377
+   }
+  },
+  {
+   "duration": 14.4589262,
+   "resolution": "1920x1080",
+   "clicks": 0,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1204.9080000000001,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 3.040899999999965,
+     "trackMs": 3.903599999999983,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 1.4956999999999994,
+     "trackMs": 4.660200000000032,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0,
+    "cursorInViewWhileZoomed": null,
+    "movingShare": 0,
+    "p95Speed": 0,
+    "maxSpeed": 0,
+    "pathLengthPerMin": 0
+   },
+   "cursor": {
+    "jerkReduction": 0.9249113250091225,
+    "lagMs": 0,
+    "maxClickErrorPx": 0,
+    "meanDeviationPx": 10.137318442408091
+   }
+  },
+  {
+   "duration": 7.2754207,
+   "resolution": "1920x1080",
+   "clicks": 3,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 859.4262,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.9359000000000037,
+     "trackMs": 2.8297000000000025,
+     "zoomedShare": 0.7671232876712328,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.41284403669724773,
+     "p95Speed": 0.5317347766640342,
+     "maxSpeed": 0.5901609108432037,
+     "pathLengthPerMin": 7.423741835150553
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.3409000000000333,
+     "trackMs": 4.248800000000017,
+     "zoomedShare": 0.7671232876712328,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.41284403669724773,
+     "p95Speed": 0.5317347766640342,
+     "maxSpeed": 0.5901609108432037,
+     "pathLengthPerMin": 7.423741835150553
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.6438356164383562,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.44036697247706424,
+    "p95Speed": 0.9489241792785545,
+    "maxSpeed": 1.8483338480004938,
+    "pathLengthPerMin": 10.347629672263917
+   },
+   "cursor": {
+    "jerkReduction": 0.8956862703544943,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00012318304178225004,
+    "meanDeviationPx": 5.743783268408865
+   }
+  },
+  {
+   "duration": 20.34988,
+   "resolution": "1920x1080",
+   "clicks": 9,
+   "typedKeys": 9,
+   "telemetryOffsetMs": 1078.4542,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 1.2463000000000193,
+     "trackMs": 5.77010000000007,
+     "zoomedShare": 0.32405891980360063,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.14590163934426228,
+     "p95Speed": 0.4417500509320012,
+     "maxSpeed": 0.6100805725598462,
+     "pathLengthPerMin": 2.722682570589486
+    },
+    "every": {
+     "shots": 4,
+     "moves": 6,
+     "planMs": 1.4225000000000136,
+     "trackMs": 10.061000000000035,
+     "zoomedShare": 0.9770867430441899,
+     "cursorInViewWhileZoomed": 0.8257956448911222,
+     "movingShare": 0.45901639344262296,
+     "p95Speed": 0.3930553888596093,
+     "maxSpeed": 0.6028249678463058,
+     "pathLengthPerMin": 6.146913996226937
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7037643207855974,
+    "cursorInViewWhileZoomed": 0.9348837209302325,
+    "movingShare": 0.44754098360655736,
+    "p95Speed": 1.255337175198426,
+    "maxSpeed": 2.4992798213684404,
+    "pathLengthPerMin": 14.156218608769677
+   },
+   "cursor": {
+    "jerkReduction": 0.7369327957513162,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.08976098517375328,
+    "meanDeviationPx": 69.44380945715808
+   }
+  },
+  {
+   "duration": 7.542344,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 575.9862999999999,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.3229000000000042,
+     "trackMs": 2.4948000000000548,
+     "zoomedShare": 0.5198237885462555,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.37168141592920356,
+     "p95Speed": 0.35396266175850954,
+     "maxSpeed": 0.39356862869888853,
+     "pathLengthPerMin": 4.792020606186266
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.2477999999999838,
+     "trackMs": 2.3386999999999034,
+     "zoomedShare": 0.5198237885462555,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.37168141592920356,
+     "p95Speed": 0.35396266175850954,
+     "maxSpeed": 0.39356862869888853,
+     "pathLengthPerMin": 4.792020606186266
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.29955947136563876,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.19469026548672566,
+    "p95Speed": 0.6849937468211842,
+    "maxSpeed": 1.9404309305186203,
+    "pathLengthPerMin": 5.1866150970609715
+   },
+   "cursor": {
+    "jerkReduction": 0.8553316568500156,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.000150515242738486,
+    "meanDeviationPx": 7.683631141652657
+   }
+  },
+  {
+   "duration": 12.4794604,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 14,
+   "telemetryOffsetMs": 979.3787000000001,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 0.8158000000000811,
+     "trackMs": 4.0919999999999845,
+     "zoomedShare": 0.864,
+     "cursorInViewWhileZoomed": 0.9444444444444444,
+     "movingShare": 0.32620320855614976,
+     "p95Speed": 0.44792797197137424,
+     "maxSpeed": 0.5113291467399472,
+     "pathLengthPerMin": 4.274976053312741
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.4378000000000384,
+     "trackMs": 4.381399999999985,
+     "zoomedShare": 0.9546666666666667,
+     "cursorInViewWhileZoomed": 0.9497206703910615,
+     "movingShare": 0.33689839572192515,
+     "p95Speed": 0.4091589237503901,
+     "maxSpeed": 0.4573035738911695,
+     "pathLengthPerMin": 4.84238455478869
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.664,
+    "cursorInViewWhileZoomed": 0.9799196787148594,
+    "movingShare": 0.3770053475935829,
+    "p95Speed": 1.1117878364059914,
+    "maxSpeed": 2.257779169059378,
+    "pathLengthPerMin": 11.559042261002585
+   },
+   "cursor": {
+    "jerkReduction": 0.8632268700756635,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00026612871995547975,
+    "meanDeviationPx": 5.679146890174492
+   }
+  },
+  {
+   "duration": 15.8126196,
+   "resolution": "1920x1080",
+   "clicks": 7,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1222.2150000000001,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.7574000000000751,
+     "trackMs": 0.8166999999999689,
+     "zoomedShare": 0.3389473684210526,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.1877637130801688,
+     "p95Speed": 0.4793394105840303,
+     "maxSpeed": 0.6009572716169927,
+     "pathLengthPerMin": 3.42848958920303
+    },
+    "every": {
+     "shots": 4,
+     "moves": 7,
+     "planMs": 1.1550999999999476,
+     "trackMs": 7.524799999999914,
+     "zoomedShare": 0.968421052631579,
+     "cursorInViewWhileZoomed": 0.9326086956521739,
+     "movingShare": 0.5527426160337553,
+     "p95Speed": 0.3808386860638414,
+     "maxSpeed": 0.4883558443141301,
+     "pathLengthPerMin": 6.637295568428954
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8294736842105264,
+    "cursorInViewWhileZoomed": 0.8934010152284264,
+    "movingShare": 0.5337552742616034,
+    "p95Speed": 1.3679435188498081,
+    "maxSpeed": 2.1027938135884363,
+    "pathLengthPerMin": 16.230414004987566
+   },
+   "cursor": {
+    "jerkReduction": 0.88434674093489,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0006697349747656944,
+    "meanDeviationPx": 5.381645295821643
+   }
+  },
+  {
+   "duration": 17.5761845,
+   "resolution": "1920x1080",
+   "clicks": 10,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1774.3221,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 1.397100000000023,
+     "trackMs": 4.795700000000011,
+     "zoomedShare": 0.32386363636363635,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.16888045540796964,
+     "p95Speed": 0.4718237921641451,
+     "maxSpeed": 0.6089512519438156,
+     "pathLengthPerMin": 3.146874383072442
+    },
+    "every": {
+     "shots": 4,
+     "moves": 7,
+     "planMs": 0.7930000000000064,
+     "trackMs": 5.4424999999999955,
+     "zoomedShare": 0.7083333333333334,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.5939278937381404,
+     "p95Speed": 0.3655890086562614,
+     "maxSpeed": 0.4461311514967918,
+     "pathLengthPerMin": 6.09133401167116
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8920454545454546,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.5616698292220114,
+    "p95Speed": 1.417262217369927,
+    "maxSpeed": 2.257890969869061,
+    "pathLengthPerMin": 18.75662637430351
+   },
+   "cursor": {
+    "jerkReduction": 0.8934612615450822,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.001155855593697117,
+    "meanDeviationPx": 6.012695924462829
+   }
+  },
+  {
+   "duration": 3.9135999999999997,
+   "resolution": "1920x1080",
+   "clicks": 2,
+   "typedKeys": 1,
+   "telemetryOffsetMs": 952.5799000000001,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.12149999999996908,
+     "trackMs": 1.0876000000000658,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.10550000000000637,
+     "trackMs": 1.6766999999999825,
+     "zoomedShare": 0.8728813559322034,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.3418803418803419,
+     "p95Speed": 0.3856976559995149,
+     "maxSpeed": 0.4005052677675675,
+     "pathLengthPerMin": 4.710470943183132
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.9661016949152542,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.9401709401709402,
+    "p95Speed": 1.53064384054233,
+    "maxSpeed": 1.9865883138133362,
+    "pathLengthPerMin": 29.796788562331216
+   },
+   "cursor": {
+    "jerkReduction": 0.919628219547466,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0001731702724437318,
+    "meanDeviationPx": 3.9289238303079856
+   }
+  },
+  {
+   "duration": 3.9003234000000004,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 585.9758,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.23690000000010514,
+     "trackMs": 0.19640000000003965,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.09699999999997999,
+     "trackMs": 0.490099999999984,
+     "zoomedShare": 0.7711864406779662,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.3504273504273504,
+     "p95Speed": 0.4038176354493127,
+     "maxSpeed": 0.41708284359660497,
+     "pathLengthPerMin": 4.923500769346711
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.3135593220338983,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.1623931623931624,
+    "p95Speed": 0.6975942199587172,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 5.345995064455238
+   },
+   "cursor": {
+    "jerkReduction": 0.9469448922700876,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0005427255219174549,
+    "meanDeviationPx": 5.127106230418583
+   }
+  },
+  {
+   "duration": 7.236501,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1039.9823,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 4.172500000000127,
+     "trackMs": 0.7618999999999687,
+     "zoomedShare": 0.6192660550458715,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.21658986175115208,
+     "p95Speed": 0.5025093279790614,
+     "maxSpeed": 0.5737547857033807,
+     "pathLengthPerMin": 3.7266780423977393
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.404700000000048,
+     "trackMs": 1.217300000000023,
+     "zoomedShare": 0.9862385321100917,
+     "cursorInViewWhileZoomed": 0.8604651162790697,
+     "movingShare": 0.4147465437788018,
+     "p95Speed": 0.608234069788774,
+     "maxSpeed": 0.6780501186964126,
+     "pathLengthPerMin": 7.354253844820512
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8990825688073395,
+    "cursorInViewWhileZoomed": 0.9438775510204082,
+    "movingShare": 0.6082949308755761,
+    "p95Speed": 1.472706575696625,
+    "maxSpeed": 2.212900005422613,
+    "pathLengthPerMin": 20.837992906964026
+   },
+   "cursor": {
+    "jerkReduction": 0.8265280532340531,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.001236748569680507,
+    "meanDeviationPx": 7.798765796053874
+   }
+  },
+  {
+   "duration": 12.0333851,
+   "resolution": "1920x1080",
+   "clicks": 3,
+   "typedKeys": 18,
+   "telemetryOffsetMs": 1208.217,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.465900000000147,
+     "trackMs": 1.5890999999999167,
+     "zoomedShare": 0.7541436464088398,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.16897506925207756,
+     "p95Speed": 0.4074723439064474,
+     "maxSpeed": 0.5522252129358913,
+     "pathLengthPerMin": 2.81722167136261
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.41800000000012005,
+     "trackMs": 1.095199999999977,
+     "zoomedShare": 0.9585635359116023,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.3490304709141274,
+     "p95Speed": 0.4406499899689796,
+     "maxSpeed": 0.6480343432277511,
+     "pathLengthPerMin": 5.645077574684112
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.4889502762430939,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.32409972299168976,
+    "p95Speed": 1.2181459522256828,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 11.645628258301205
+   },
+   "cursor": {
+    "jerkReduction": 0.9203142805481749,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00015116532986124529,
+    "meanDeviationPx": 4.344705189537924
+   }
+  },
+  {
+   "duration": 20.0834794,
+   "resolution": "1920x1080",
+   "clicks": 7,
+   "typedKeys": 14,
+   "telemetryOffsetMs": 673.9521000000001,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.8820000000000618,
+     "trackMs": 2.1614999999999327,
+     "zoomedShare": 0.5754560530679934,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.14451827242524917,
+     "p95Speed": 0.3373695141543762,
+     "maxSpeed": 0.46200712722818255,
+     "pathLengthPerMin": 2.109611559842036
+    },
+    "every": {
+     "shots": 3,
+     "moves": 4,
+     "planMs": 0.6432999999999538,
+     "trackMs": 2.8933999999999287,
+     "zoomedShare": 0.8490878938640133,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.27408637873754155,
+     "p95Speed": 0.3682998256807838,
+     "maxSpeed": 0.6086467796354369,
+     "pathLengthPerMin": 3.745020448555229
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7048092868988391,
+    "cursorInViewWhileZoomed": 0.9411764705882353,
+    "movingShare": 0.5398671096345515,
+    "p95Speed": 1.3375763655705617,
+    "maxSpeed": 2.1573012474114464,
+    "pathLengthPerMin": 16.92406438430089
+   },
+   "cursor": {
+    "jerkReduction": 0.9690579888314299,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00034899225089468633,
+    "meanDeviationPx": 5.231588193461467
+   }
+  },
+  {
+   "duration": 10.5927899,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 9,
+   "telemetryOffsetMs": 571.2464,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.29510000000004766,
+     "trackMs": 0.7029999999999745,
+     "zoomedShare": 0.41509433962264153,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.14511041009463724,
+     "p95Speed": 0.408348088006934,
+     "maxSpeed": 0.545489941559158,
+     "pathLengthPerMin": 2.412730758483837
+    },
+    "every": {
+     "shots": 3,
+     "moves": 5,
+     "planMs": 0.3405999999999949,
+     "trackMs": 1.5250999999998385,
+     "zoomedShare": 0.940251572327044,
+     "cursorInViewWhileZoomed": 0.8093645484949833,
+     "movingShare": 0.48580441640378547,
+     "p95Speed": 0.3211101229140446,
+     "maxSpeed": 0.42563177497737226,
+     "pathLengthPerMin": 4.344306916724028
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7987421383647799,
+    "cursorInViewWhileZoomed": 0.8858267716535433,
+    "movingShare": 0.5709779179810726,
+    "p95Speed": 1.3641228451239316,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 18.24361805534015
+   },
+   "cursor": {
+    "jerkReduction": 0.869828484525865,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.002472127365091686,
+    "meanDeviationPx": 8.872471327263538
+   }
+  },
+  {
+   "duration": 3.8472653,
+   "resolution": "1920x1080",
+   "clicks": 2,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 86.81129999999999,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.07300000000009277,
+     "trackMs": 0.10629999999991924,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.05400000000008731,
+     "trackMs": 0.09110000000009677,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.646551724137931,
+    "cursorInViewWhileZoomed": 0.8133333333333334,
+    "movingShare": 0.6086956521739131,
+    "p95Speed": 0.7565940741439763,
+    "maxSpeed": 1.8483338480004943,
+    "pathLengthPerMin": 9.052061279886876
+   },
+   "cursor": {
+    "jerkReduction": 0.8328315867100573,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00081186807868934,
+    "meanDeviationPx": 16.04811799974363
+   }
+  },
+  {
+   "duration": 11.8816634,
+   "resolution": "1920x1080",
+   "clicks": 3,
+   "typedKeys": 15,
+   "telemetryOffsetMs": 1065.0608,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.3079999999999927,
+     "trackMs": 1.721900000000005,
+     "zoomedShare": 0.957983193277311,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.12921348314606743,
+     "p95Speed": 0.2864437818001872,
+     "maxSpeed": 0.4222556042472504,
+     "pathLengthPerMin": 1.663667698179755
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.30150000000003274,
+     "trackMs": 1.2747000000001663,
+     "zoomedShare": 0.957983193277311,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.12921348314606743,
+     "p95Speed": 0.2864437818001872,
+     "maxSpeed": 0.4222556042472504,
+     "pathLengthPerMin": 1.663667698179755
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.47058823529411764,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.2949438202247191,
+    "p95Speed": 0.9473390746052195,
+    "maxSpeed": 2.0098548370058773,
+    "pathLengthPerMin": 9.313930216625817
+   },
+   "cursor": {
+    "jerkReduction": 0.8603355349579004,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0015623747790701388,
+    "meanDeviationPx": 4.476470942963748
+   }
+  },
+  {
+   "duration": 8.1887259,
+   "resolution": "1920x1080",
+   "clicks": 7,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 587.9105999999999,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.2635999999999967,
+     "trackMs": 0.2177999999998974,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.2335000000000491,
+     "trackMs": 0.4798000000000684,
+     "zoomedShare": 0.21138211382113822,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.1673469387755102,
+     "p95Speed": 0.3713312919524295,
+     "maxSpeed": 0.45689535676524945,
+     "pathLengthPerMin": 2.549608880998806
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8211382113821138,
+    "cursorInViewWhileZoomed": 0.9653465346534653,
+    "movingShare": 0.6,
+    "p95Speed": 1.1964132137754337,
+    "maxSpeed": 2.168247016171916,
+    "pathLengthPerMin": 14.965430448593915
+   },
+   "cursor": {
+    "jerkReduction": 0.8865421463200231,
+    "lagMs": 4.166666666666667,
+    "maxClickErrorPx": 0.28169562518063407,
+    "meanDeviationPx": 11.877146495503396
+   }
+  },
+  {
+   "duration": 5.4270783,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 701.4631999999999,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.07500000000004547,
+     "trackMs": 0.15560000000004948,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.04240000000004329,
+     "trackMs": 0.6754000000000815,
+     "zoomedShare": 0.7914110429447853,
+     "cursorInViewWhileZoomed": 0.5116279069767442,
+     "movingShare": 0.24691358024691357,
+     "p95Speed": 0.35703419680516013,
+     "maxSpeed": 0.3923860661072427,
+     "pathLengthPerMin": 3.330593565518449
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.3067484662576687,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.1419753086419753,
+    "p95Speed": 0.7666754848625594,
+    "maxSpeed": 2.256348460538135,
+    "pathLengthPerMin": 5.660155157759886
+   },
+   "cursor": {
+    "jerkReduction": 0.9256230832667378,
+    "lagMs": 4.166666666666667,
+    "maxClickErrorPx": 0.0008303296430218853,
+    "meanDeviationPx": 8.95513280328768
+   }
+  },
+  {
+   "duration": 3.701352,
+   "resolution": "1920x1080",
+   "clicks": 3,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1168.732,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.11320000000000618,
+     "trackMs": 0.1068000000000211,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.08750000000009095,
+     "trackMs": 0.5688000000000102,
+     "zoomedShare": 0.8660714285714286,
+     "cursorInViewWhileZoomed": 0.9896907216494846,
+     "movingShare": 0.7027027027027027,
+     "p95Speed": 0.43468907455279693,
+     "maxSpeed": 0.44814445222790666,
+     "pathLengthPerMin": 10.797322501877389
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.5892857142857143,
+    "cursorInViewWhileZoomed": 0.9090909090909091,
+    "movingShare": 0.5315315315315315,
+    "p95Speed": 0.944483689094539,
+    "maxSpeed": 2.102793813588436,
+    "pathLengthPerMin": 13.84853851854208
+   },
+   "cursor": {
+    "jerkReduction": 0.819935656806986,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00033482848402052306,
+    "meanDeviationPx": 23.957222672719357
+   }
+  },
+  {
+   "duration": 11.0488463,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 15,
+   "telemetryOffsetMs": 1004.8439,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 0.26319999999986976,
+     "trackMs": 1.0924999999999727,
+     "zoomedShare": 0.8674698795180723,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.2537764350453172,
+     "p95Speed": 0.3766306422793319,
+     "maxSpeed": 0.5497498853771595,
+     "pathLengthPerMin": 3.2301336273916257
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.24299999999993815,
+     "trackMs": 1.6096999999999753,
+     "zoomedShare": 0.9427710843373494,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.2628398791540785,
+     "p95Speed": 0.3738590648858978,
+     "maxSpeed": 0.4562057431089165,
+     "pathLengthPerMin": 3.5048721361417816
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7048192771084337,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.40181268882175225,
+    "p95Speed": 1.143995087313948,
+    "maxSpeed": 1.8483338480004938,
+    "pathLengthPerMin": 12.180404375363587
+   },
+   "cursor": {
+    "jerkReduction": 0.8936613710502938,
+    "lagMs": -8.333333333333334,
+    "maxClickErrorPx": 0.00030341222505369836,
+    "meanDeviationPx": 3.830605035077487
+   }
+  },
+  {
+   "duration": 11.9229316,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 13,
+   "telemetryOffsetMs": 893.0097000000001,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.31540000000018154,
+     "trackMs": 0.7977000000000771,
+     "zoomedShare": 0.6787709497206704,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.12324929971988796,
+     "p95Speed": 0.2571721656828443,
+     "maxSpeed": 0.3909477268750967,
+     "pathLengthPerMin": 1.5315590932841083
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.2717000000000098,
+     "trackMs": 0.77150000000006,
+     "zoomedShare": 0.6787709497206704,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.12324929971988796,
+     "p95Speed": 0.2571721656828443,
+     "maxSpeed": 0.3909477268750967,
+     "pathLengthPerMin": 1.5315590932841083
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.6396648044692738,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.3137254901960784,
+    "p95Speed": 1.1525291820727765,
+    "maxSpeed": 1.9216362443081054,
+    "pathLengthPerMin": 10.143991549095361
+   },
+   "cursor": {
+    "jerkReduction": 0.8322185759144946,
+    "lagMs": -8.333333333333334,
+    "maxClickErrorPx": 0.0002901932615028471,
+    "meanDeviationPx": 6.334648234403256
+   }
+  },
+  {
+   "duration": 3.2336636,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 898.3672,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.08540000000039072,
+     "trackMs": 0.09040000000004511,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.04809999999997672,
+     "trackMs": 0.4169000000001688,
+     "zoomedShare": 0.8469387755102041,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.41237113402061853,
+     "p95Speed": 0.38643906224503494,
+     "maxSpeed": 0.3954329589419114,
+     "pathLengthPerMin": 5.63369071803992
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.22448979591836735,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.1958762886597938,
+    "p95Speed": 0.9693906727460514,
+    "maxSpeed": 1.9673645977509502,
+    "pathLengthPerMin": 6.460082041075726
+   },
+   "cursor": {
+    "jerkReduction": 0.9244729454481475,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0003906521383609203,
+    "meanDeviationPx": 3.7454600382810717
+   }
+  },
+  {
+   "duration": 5.925033099999999,
+   "resolution": "1920x1080",
+   "clicks": 3,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1663.4619000000002,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.22839999999996508,
+     "trackMs": 0.6837999999997919,
+     "zoomedShare": 0.7696629213483146,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.5028248587570622,
+     "p95Speed": 0.5186310952334656,
+     "maxSpeed": 0.5614056569612335,
+     "pathLengthPerMin": 8.686671720835054
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.20430000000033033,
+     "trackMs": 0.884900000000016,
+     "zoomedShare": 0.9213483146067416,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.6045197740112994,
+     "p95Speed": 0.5186310952334656,
+     "maxSpeed": 0.5614056569612335,
+     "pathLengthPerMin": 8.972662223409351
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8089887640449438,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.5819209039548022,
+    "p95Speed": 1.3516473156371043,
+    "maxSpeed": 2.102793813588436,
+    "pathLengthPerMin": 15.797730414560139
+   },
+   "cursor": {
+    "jerkReduction": 0.893499942522555,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.00032874382382703924,
+    "meanDeviationPx": 4.850555998018327
+   }
+  },
+  {
+   "duration": 12.0815461,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 14,
+   "telemetryOffsetMs": 965.6245,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 0.3204000000000633,
+     "trackMs": 1.2501999999999498,
+     "zoomedShare": 0.90633608815427,
+     "cursorInViewWhileZoomed": 0.9787234042553191,
+     "movingShare": 0.27071823204419887,
+     "p95Speed": 0.4121796492781978,
+     "maxSpeed": 0.5087472930184743,
+     "pathLengthPerMin": 3.3947082707601037
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.8359000000000378,
+     "trackMs": 1.1188999999999396,
+     "zoomedShare": 0.9586776859504132,
+     "cursorInViewWhileZoomed": 0.9798850574712644,
+     "movingShare": 0.27900552486187846,
+     "p95Speed": 0.3554463761412856,
+     "maxSpeed": 0.4574476255135879,
+     "pathLengthPerMin": 3.7770745483617407
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.650137741046832,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.3812154696132597,
+    "p95Speed": 1.0851279943919947,
+    "maxSpeed": 2.257779169059378,
+    "pathLengthPerMin": 12.037638737422064
+   },
+   "cursor": {
+    "jerkReduction": 0.8451751558493397,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.000128944879244568,
+    "meanDeviationPx": 6.731272087548257
+   }
+  },
+  {
+   "duration": 9.5223962,
+   "resolution": "1920x1080",
+   "clicks": 2,
+   "typedKeys": 14,
+   "telemetryOffsetMs": 1176.0758,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.30849999999963984,
+     "trackMs": 1.0203000000001339,
+     "zoomedShare": 0.8811188811188811,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.3157894736842105,
+     "p95Speed": 0.5469330333690484,
+     "maxSpeed": 0.6165292044389696,
+     "pathLengthPerMin": 5.877332308340654
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.3085999999998421,
+     "trackMs": 1.3815999999997075,
+     "zoomedShare": 0.951048951048951,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.28771929824561404,
+     "p95Speed": 0.4654277831226971,
+     "maxSpeed": 0.6165292044389696,
+     "pathLengthPerMin": 4.168771012867141
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.479020979020979,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.3894736842105263,
+    "p95Speed": 1.1284105338871009,
+    "maxSpeed": 2.102793813588412,
+    "pathLengthPerMin": 10.059061341278069
+   },
+   "cursor": {
+    "jerkReduction": 0.8860901020677746,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00011167453344142798,
+    "meanDeviationPx": 2.6513848751621545
+   }
+  },
+  {
+   "duration": 6.9957635,
+   "resolution": "1920x1080",
+   "clicks": 7,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 978.4959,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.2478000000000975,
+     "trackMs": 0.23520000000007713,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 2,
+     "moves": 2,
+     "planMs": 0.23090000000001965,
+     "trackMs": 1.7390999999997803,
+     "zoomedShare": 0.819047619047619,
+     "cursorInViewWhileZoomed": 0.8895348837209303,
+     "movingShare": 0.42105263157894735,
+     "p95Speed": 0.4401170642161217,
+     "maxSpeed": 0.48835541812086414,
+     "pathLengthPerMin": 6.306046238238083
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8095238095238095,
+    "cursorInViewWhileZoomed": 0.9411764705882353,
+    "movingShare": 0.33014354066985646,
+    "p95Speed": 0.805115461570401,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 7.612889990084446
+   },
+   "cursor": {
+    "jerkReduction": 0.8856860174172886,
+    "lagMs": 0,
+    "maxClickErrorPx": 1.0104841998165683,
+    "meanDeviationPx": 11.693418261679996
+   }
+  },
+  {
+   "duration": 10.4445031,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 744.3725,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.36779999999998836,
+     "trackMs": 0.7188000000001011,
+     "zoomedShare": 0.46178343949044587,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.1501597444089457,
+     "p95Speed": 0.3980821109766645,
+     "maxSpeed": 0.5481116550638041,
+     "pathLengthPerMin": 2.4645492944948084
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.3322000000002845,
+     "trackMs": 1.387199999999666,
+     "zoomedShare": 0.9554140127388535,
+     "cursorInViewWhileZoomed": 0.7966666666666666,
+     "movingShare": 0.3003194888178914,
+     "p95Speed": 0.5008750344818574,
+     "maxSpeed": 0.6289097292684094,
+     "pathLengthPerMin": 5.132876196996289
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.964968152866242,
+    "cursorInViewWhileZoomed": 0.9504950495049505,
+    "movingShare": 0.7859424920127795,
+    "p95Speed": 1.448193059916328,
+    "maxSpeed": 2.236666495601941,
+    "pathLengthPerMin": 24.527186346644097
+   },
+   "cursor": {
+    "jerkReduction": 0.930497401080424,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.000532433059434146,
+    "meanDeviationPx": 3.8201202552440865
+   }
+  },
+  {
+   "duration": 8.8486886,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 589.9858,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.3523000000000138,
+     "trackMs": 0.29460000000017317,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 3,
+     "moves": 5,
+     "planMs": 0.34700000000020736,
+     "trackMs": 1.4227000000000771,
+     "zoomedShare": 0.943609022556391,
+     "cursorInViewWhileZoomed": 0.7450199203187251,
+     "movingShare": 0.690566037735849,
+     "p95Speed": 0.3300399558189091,
+     "maxSpeed": 0.4192205751329544,
+     "pathLengthPerMin": 6.31030935646416
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.9135338345864662,
+    "cursorInViewWhileZoomed": 0.9176954732510288,
+    "movingShare": 0.7622641509433963,
+    "p95Speed": 1.4067935766935087,
+    "maxSpeed": 1.9673645977509506,
+    "pathLengthPerMin": 23.598788165508566
+   },
+   "cursor": {
+    "jerkReduction": 0.9311974122184206,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00048097765826840913,
+    "meanDeviationPx": 5.797663513700359
+   }
+  },
+  {
+   "duration": 22.1627145,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 12,
+   "telemetryOffsetMs": 1286.2432,
+   "modes": {
+    "minimal": {
+     "shots": 2,
+     "moves": 4,
+     "planMs": 0.38279999999986103,
+     "trackMs": 1.0774000000001251,
+     "zoomedShare": 0.3744360902255639,
+     "cursorInViewWhileZoomed": 0.37349397590361444,
+     "movingShare": 0.2680722891566265,
+     "p95Speed": 0.5519106803726911,
+     "maxSpeed": 0.678588626937449,
+     "pathLengthPerMin": 5.247908459814782
+    },
+    "every": {
+     "shots": 4,
+     "moves": 8,
+     "planMs": 0.38679999999976644,
+     "trackMs": 2.8353000000001884,
+     "zoomedShare": 0.8225563909774436,
+     "cursorInViewWhileZoomed": 0.6983546617915904,
+     "movingShare": 0.4939759036144578,
+     "p95Speed": 0.5519106803726911,
+     "maxSpeed": 0.678588626937449,
+     "pathLengthPerMin": 7.620854836570581
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.40150375939849625,
+    "cursorInViewWhileZoomed": 0.8689138576779026,
+    "movingShare": 0.2605421686746988,
+    "p95Speed": 0.9313104711758445,
+    "maxSpeed": 2.2762231083867115,
+    "pathLengthPerMin": 7.81819402196651
+   },
+   "cursor": {
+    "jerkReduction": 0.8431763849658263,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0006418519996825783,
+    "meanDeviationPx": 6.86892374933383
+   }
+  },
+  {
+   "duration": 12.715959,
+   "resolution": "1920x1080",
+   "clicks": 6,
+   "typedKeys": 14,
+   "telemetryOffsetMs": 1119.2289,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 0.36990000000014334,
+     "trackMs": 1.5757999999996173,
+     "zoomedShare": 0.8717277486910995,
+     "cursorInViewWhileZoomed": 0.987987987987988,
+     "movingShare": 0.27034120734908135,
+     "p95Speed": 0.47610592382023265,
+     "maxSpeed": 0.5695416799189114,
+     "pathLengthPerMin": 4.1218985777723995
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.2636999999999716,
+     "trackMs": 1.4675999999999476,
+     "zoomedShare": 0.9397905759162304,
+     "cursorInViewWhileZoomed": 0.9888579387186629,
+     "movingShare": 0.2755905511811024,
+     "p95Speed": 0.3874081981211585,
+     "maxSpeed": 0.48354151349376856,
+     "pathLengthPerMin": 4.035848585925971
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.6544502617801047,
+    "cursorInViewWhileZoomed": 0.992,
+    "movingShare": 0.4041994750656168,
+    "p95Speed": 1.17970057265261,
+    "maxSpeed": 2.257779169059378,
+    "pathLengthPerMin": 12.52552198043206
+   },
+   "cursor": {
+    "jerkReduction": 0.8444547414298039,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.0002962091799180469,
+    "meanDeviationPx": 3.8353049069640703
+   }
+  },
+  {
+   "duration": 13.4430107,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1031.2328,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.503400000000056,
+     "trackMs": 0.32349999999996726,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.37429999999994834,
+     "trackMs": 0.5666999999998552,
+     "zoomedShare": 0.3316831683168317,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.2109181141439206,
+     "p95Speed": 0.3775140968972377,
+     "maxSpeed": 0.4514066057969934,
+     "pathLengthPerMin": 3.062375509685449
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7029702970297029,
+    "cursorInViewWhileZoomed": 0.9014084507042254,
+    "movingShare": 0.4267990074441687,
+    "p95Speed": 1.3516473156371036,
+    "maxSpeed": 2.1027938135884363,
+    "pathLengthPerMin": 14.849961319272579
+   },
+   "cursor": {
+    "jerkReduction": 0.8588767776907528,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.003839992911212473,
+    "meanDeviationPx": 7.2925884647486825
+   }
+  },
+  {
+   "duration": 11.5350698,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 12,
+   "telemetryOffsetMs": 941.8931,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 3,
+     "planMs": 0.2876000000001113,
+     "trackMs": 1.647399999999834,
+     "zoomedShare": 0.8847262247838616,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.23410404624277456,
+     "p95Speed": 0.36531767614025507,
+     "maxSpeed": 0.5321530967004509,
+     "pathLengthPerMin": 2.6804469432826394
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.2826000000000022,
+     "trackMs": 1.1201000000000931,
+     "zoomedShare": 0.9452449567723343,
+     "cursorInViewWhileZoomed": 0.9878048780487805,
+     "movingShare": 0.24855491329479767,
+     "p95Speed": 0.367048096711966,
+     "maxSpeed": 0.45658591977591445,
+     "pathLengthPerMin": 3.354410735786346
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.590778097982709,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.34104046242774566,
+    "p95Speed": 1.1413114230523427,
+    "maxSpeed": 2.2577791690632614,
+    "pathLengthPerMin": 11.140937090538577
+   },
+   "cursor": {
+    "jerkReduction": 0.9177278806051019,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00012225508732478975,
+    "meanDeviationPx": 2.8380509979733453
+   }
+  },
+  {
+   "duration": 6.3892668,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 645.5767999999999,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.19809999999961292,
+     "trackMs": 0.5191999999997279,
+     "zoomedShare": 0.7083333333333334,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.47643979057591623,
+     "p95Speed": 0.5690535619657591,
+     "maxSpeed": 0.6298305299324083,
+     "pathLengthPerMin": 8.936046944380845
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.15810000000010405,
+     "trackMs": 0.5545999999999367,
+     "zoomedShare": 0.7083333333333334,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.47643979057591623,
+     "p95Speed": 0.5690535619657591,
+     "maxSpeed": 0.6298305299324083,
+     "pathLengthPerMin": 8.936046944380845
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.984375,
+    "cursorInViewWhileZoomed": 0.91005291005291,
+    "movingShare": 0.6230366492146597,
+    "p95Speed": 1.472488105592425,
+    "maxSpeed": 2.250680100410448,
+    "pathLengthPerMin": 18.763395793542912
+   },
+   "cursor": {
+    "jerkReduction": 0.887704874354254,
+    "lagMs": -8.333333333333334,
+    "maxClickErrorPx": 0.002846583529085367,
+    "meanDeviationPx": 7.610324917760481
+   }
+  },
+  {
+   "duration": 11.5785101,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 1,
+   "telemetryOffsetMs": 981.3406,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.37279999999964275,
+     "trackMs": 0.6010999999998603,
+     "zoomedShare": 0.35919540229885055,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.25360230547550433,
+     "p95Speed": 0.4810642760773433,
+     "maxSpeed": 0.5579373744705218,
+     "pathLengthPerMin": 4.41886999592312
+    },
+    "every": {
+     "shots": 3,
+     "moves": 5,
+     "planMs": 0.3973000000000866,
+     "trackMs": 1.2626000000000204,
+     "zoomedShare": 0.9339080459770115,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.6023054755043228,
+     "p95Speed": 0.37268852082233483,
+     "maxSpeed": 0.5579373744705218,
+     "pathLengthPerMin": 6.985240489568908
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8247126436781609,
+    "cursorInViewWhileZoomed": 0.9337979094076655,
+    "movingShare": 0.6801152737752162,
+    "p95Speed": 1.375820742341006,
+    "maxSpeed": 2.2577804385436284,
+    "pathLengthPerMin": 18.78588588117555
+   },
+   "cursor": {
+    "jerkReduction": 0.8982349506467233,
+    "lagMs": -4.166666666666667,
+    "maxClickErrorPx": 0.00017889165892761818,
+    "meanDeviationPx": 4.647503364575285
+   }
+  },
+  {
+   "duration": 8.228112,
+   "resolution": "1920x1080",
+   "clicks": 2,
+   "typedKeys": 9,
+   "telemetryOffsetMs": 1460.7325,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.17889999999988504,
+     "trackMs": 0.577900000000227,
+     "zoomedShare": 0.6963562753036437,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.24796747967479674,
+     "p95Speed": 0.5191795456723107,
+     "maxSpeed": 0.6156218434843113,
+     "pathLengthPerMin": 4.688537237460042
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.14419999999972788,
+     "trackMs": 1.30600000000004,
+     "zoomedShare": 0.9392712550607287,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.4959349593495935,
+     "p95Speed": 0.44793156954470364,
+     "maxSpeed": 0.5351131317258474,
+     "pathLengthPerMin": 7.577092179023648
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.5546558704453441,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.3780487804878049,
+    "p95Speed": 1.2336910076896388,
+    "maxSpeed": 2.1022566656652377,
+    "pathLengthPerMin": 11.33875517833204
+   },
+   "cursor": {
+    "jerkReduction": 0.8810541102807946,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.000612628301208872,
+    "meanDeviationPx": 4.7486413540601795
+   }
+  },
+  {
+   "duration": 31.3349146,
+   "resolution": "1920x1080",
+   "clicks": 17,
+   "typedKeys": 15,
+   "telemetryOffsetMs": 920.2324,
+   "modes": {
+    "minimal": {
+     "shots": 2,
+     "moves": 5,
+     "planMs": 1.3008999999997286,
+     "trackMs": 2.0576999999998407,
+     "zoomedShare": 0.44739638682252925,
+     "cursorInViewWhileZoomed": 0.9691211401425178,
+     "movingShare": 0.18617021276595744,
+     "p95Speed": 0.4160055987242811,
+     "maxSpeed": 0.5972617958397838,
+     "pathLengthPerMin": 3.049962812769465
+    },
+    "every": {
+     "shots": 4,
+     "moves": 12,
+     "planMs": 0.9983000000001994,
+     "trackMs": 4.80619999999999,
+     "zoomedShare": 0.8809776833156217,
+     "cursorInViewWhileZoomed": 0.8612786489746683,
+     "movingShare": 0.4553191489361702,
+     "p95Speed": 0.3337427273495225,
+     "maxSpeed": 0.6134186115019513,
+     "pathLengthPerMin": 4.663861788532207
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.824654622741764,
+    "cursorInViewWhileZoomed": 0.9329896907216495,
+    "movingShare": 0.5648936170212766,
+    "p95Speed": 1.2488017716418234,
+    "maxSpeed": 2.3074659708077823,
+    "pathLengthPerMin": 15.75024781436131
+   },
+   "cursor": {
+    "jerkReduction": 0.8391929566628757,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.004367084763009474,
+    "meanDeviationPx": 10.438277821771056
+   }
+  },
+  {
+   "duration": 4.2623678,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1467.9065,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.07709999999997308,
+     "trackMs": 0.11350000000038563,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.060899999999946886,
+     "trackMs": 0.10489999999981592,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8515625,
+    "cursorInViewWhileZoomed": 0.963302752293578,
+    "movingShare": 0.7952755905511811,
+    "p95Speed": 1.4563541711615464,
+    "maxSpeed": 2.258575463153507,
+    "pathLengthPerMin": 21.146315869326227
+   },
+   "cursor": {
+    "jerkReduction": 0.7702868160838698,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0001602439212602861,
+    "meanDeviationPx": 21.232489910076527
+   }
+  },
+  {
+   "duration": 6.4339274,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1280.9224000000002,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.16200000000026193,
+     "trackMs": 0.6527999999998428,
+     "zoomedShare": 0.7680412371134021,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.24352331606217617,
+     "p95Speed": 0.49493323081066265,
+     "maxSpeed": 0.5468425623084091,
+     "pathLengthPerMin": 4.005575921711922
+    },
+    "every": {
+     "shots": 2,
+     "moves": 3,
+     "planMs": 0.15009999999983847,
+     "trackMs": 0.8746999999998479,
+     "zoomedShare": 0.9226804123711341,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.44041450777202074,
+     "p95Speed": 0.35774780396498623,
+     "maxSpeed": 0.3999219055647804,
+     "pathLengthPerMin": 4.759480955459996
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.8608247422680413,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.43005181347150256,
+    "p95Speed": 1.1453686198354325,
+    "maxSpeed": 2.2578475978055357,
+    "pathLengthPerMin": 11.616742082136051
+   },
+   "cursor": {
+    "jerkReduction": 0.8716424367278826,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00012029625977889081,
+    "meanDeviationPx": 4.225603472063942
+   }
+  },
+  {
+   "duration": 3.9566860999999998,
+   "resolution": "1920x1080",
+   "clicks": 1,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 614.0837,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.17639999999983047,
+     "trackMs": 0.1437999999998283,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.14089999999987413,
+     "trackMs": 0.531800000000203,
+     "zoomedShare": 0.8739495798319328,
+     "cursorInViewWhileZoomed": 1,
+     "movingShare": 0.3389830508474576,
+     "p95Speed": 0.38140836527090577,
+     "maxSpeed": 0.39553421443883885,
+     "pathLengthPerMin": 4.601196020462012
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.2184873949579832,
+    "cursorInViewWhileZoomed": 1,
+    "movingShare": 0.16101694915254236,
+    "p95Speed": 0.7029952906392902,
+    "maxSpeed": 2.2577791690593467,
+    "pathLengthPerMin": 5.345810826804469
+   },
+   "cursor": {
+    "jerkReduction": 0.9346003368892145,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00002952418825429397,
+    "meanDeviationPx": 7.13247757604224
+   }
+  },
+  {
+   "duration": 7.8086899,
+   "resolution": "1920x1080",
+   "clicks": 5,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 817.8879,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.2003999999997177,
+     "trackMs": 0.1837999999997919,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 3,
+     "moves": 6,
+     "planMs": 0.1610000000000582,
+     "trackMs": 1.3423999999999978,
+     "zoomedShare": 0.8425531914893617,
+     "cursorInViewWhileZoomed": 0.9444444444444444,
+     "movingShare": 0.811965811965812,
+     "p95Speed": 0.4441533774363415,
+     "maxSpeed": 0.48835251551478864,
+     "pathLengthPerMin": 12.357931066452727
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7276595744680852,
+    "cursorInViewWhileZoomed": 0.9415204678362573,
+    "movingShare": 0.5726495726495726,
+    "p95Speed": 1.417778646125589,
+    "maxSpeed": 1.9413109089630067,
+    "pathLengthPerMin": 18.235892901849134
+   },
+   "cursor": {
+    "jerkReduction": 0.8454602316123946,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.00015896813775426505,
+    "meanDeviationPx": 10.219707589735957
+   }
+  },
+  {
+   "duration": 18.278084,
+   "resolution": "1920x1080",
+   "clicks": 10,
+   "typedKeys": 13,
+   "telemetryOffsetMs": 1654.236,
+   "modes": {
+    "minimal": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 1.47649999999976,
+     "trackMs": 2.047700000000077,
+     "zoomedShare": 0.7377049180327869,
+     "cursorInViewWhileZoomed": 0.9506172839506173,
+     "movingShare": 0.15328467153284672,
+     "p95Speed": 0.2733363498624093,
+     "maxSpeed": 0.3605678673497038,
+     "pathLengthPerMin": 1.7944486501032297
+    },
+    "every": {
+     "shots": 2,
+     "moves": 4,
+     "planMs": 0.592200000000048,
+     "trackMs": 1.8450000000002547,
+     "zoomedShare": 0.785063752276867,
+     "cursorInViewWhileZoomed": 0.9535962877030162,
+     "movingShare": 0.32116788321167883,
+     "p95Speed": 0.2980138450110111,
+     "maxSpeed": 0.46032937944466357,
+     "pathLengthPerMin": 3.20884401837888
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.7285974499089253,
+    "cursorInViewWhileZoomed": 0.93,
+    "movingShare": 0.46715328467153283,
+    "p95Speed": 1.2133320114809807,
+    "maxSpeed": 2.3578431306921703,
+    "pathLengthPerMin": 13.278765656240628
+   },
+   "cursor": {
+    "jerkReduction": 0.887893657151636,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0005189972320484655,
+    "meanDeviationPx": 7.295308612335402
+   }
+  },
+  {
+   "duration": 4.74878,
+   "resolution": "1920x1080",
+   "clicks": 4,
+   "typedKeys": 0,
+   "telemetryOffsetMs": 1408.8441999999998,
+   "modes": {
+    "minimal": {
+     "shots": 0,
+     "moves": 0,
+     "planMs": 0.11459999999988213,
+     "trackMs": 0.15279999999984284,
+     "zoomedShare": 0,
+     "cursorInViewWhileZoomed": null,
+     "movingShare": 0,
+     "p95Speed": 0,
+     "maxSpeed": 0,
+     "pathLengthPerMin": 0
+    },
+    "every": {
+     "shots": 1,
+     "moves": 2,
+     "planMs": 0.09300000000030195,
+     "trackMs": 0.3633999999997286,
+     "zoomedShare": 0.6083916083916084,
+     "cursorInViewWhileZoomed": 0.7931034482758621,
+     "movingShare": 0.5985915492957746,
+     "p95Speed": 0.41589058532332146,
+     "maxSpeed": 0.44642715357857493,
+     "pathLengthPerMin": 8.502559911226433
+    }
+   },
+   "baseline": {
+    "zoomedShare": 0.6223776223776224,
+    "cursorInViewWhileZoomed": 0.9101123595505618,
+    "movingShare": 0.6056338028169014,
+    "p95Speed": 1.2908203132655733,
+    "maxSpeed": 2.425470608709401,
+    "pathLengthPerMin": 16.553373743319405
+   },
+   "cursor": {
+    "jerkReduction": 0.8418731902526142,
+    "lagMs": 0,
+    "maxClickErrorPx": 0.0008641175856883754,
+    "meanDeviationPx": 14.020565200979892
+   }
+  }
+ ]
+}
